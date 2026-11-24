@@ -66,7 +66,7 @@ def natural_cubic_spline(x, F):
     #returns that function
     return spline_function
 
-def spline_3D(x, y, z, new_x, new_y):
+def spline_multiple(x, y, z, new_x, new_y):
     #only creates an array if needed
     x = np.asarray(x, float)
     y = np.asarray(y, float)
@@ -93,7 +93,12 @@ def spline_3D(x, y, z, new_x, new_y):
     X, Y = np.meshgrid(xf, yf)
     return X, Y, Z
 
-def show_spline(x, y, z, title="3D Cubic Spline Surface", xlabel="x", ylabel="y", zlabel="f(x, y)", cmap="terrain", start=50, min_points=3, max_points=200):
+def show_spline(x, y, z, title="Cubic Spline Surface", xlabel="x", ylabel="y", zlabel="f(x, y)"):
+    cmap = "terrain"
+    start = 50
+    min_points = 3
+    max_points = 200
+    
     # x, y, z = the ORIGINAL data (z is rows = y, columns = x). The spline is
     #computed in here, so the slider can change how many points it uses.
     x = np.asarray(x, float)
@@ -117,7 +122,7 @@ def show_spline(x, y, z, title="3D Cubic Spline Surface", xlabel="x", ylabel="y"
         #needs to be an interger
         n = int(n)
         #interpolate into n x n points
-        X, Y, Z = spline_3D(x, y, z, n, n)
+        X, Y, Z = spline_multiple(x, y, z, n, n)
 
         #3D surface on the left
         ax.clear()
@@ -130,7 +135,7 @@ def show_spline(x, y, z, title="3D Cubic Spline Surface", xlabel="x", ylabel="y"
         ax.set_title(title)
         ax.set_xlabel(xlabel); ax.set_ylabel(ylabel); ax.set_zlabel(zlabel)
 
-        #contour map
+        #contour top down map
         ax2.clear()
         fill = ax2.contourf(X, Y, Z, 20, cmap=cmap)
         pts2d = ax2.scatter(xm, ym, c="red", s=12)
@@ -178,4 +183,4 @@ if __name__ == "__main__":
     r = np.sqrt(xm**2 + ym**2)
     zi = 2*np.sin(r) * np.exp(-r/72) * 3
 
-    show_spline(xi, yi, zi, title="3D Cubic Spline Surface", zlabel="f(x, y)")
+    show_spline(xi, yi, zi, title="Cubic Spline Surface", zlabel="f(x, y)")

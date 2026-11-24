@@ -1,6 +1,6 @@
 import os
 import numpy as np
-from CubicSpline3D import show_spline
+from CubicSpline import show_spline
 
 #this is just something for demo data if needed
 def demo_terrain():
@@ -9,8 +9,9 @@ def demo_terrain():
     xx, yy = np.meshgrid(x, y)
 
     def terrain_point(cx, cy, height, width):
-        return height * np.exp(-((xx - cx) ** 2 + (yy - cy) ** 2) / (2 * width ** 2))
+        return height*np.exp(-((xx - cx)**2 + (yy - cy)**2)/(2*width**2))
 
+    # flat ground at 100 (constant), two hills (additions), one dip (subratction)
     z = 100 + terrain_point(300, 300, 120, 160) + terrain_point(720, 650, 180, 200) - terrain_point(650, 250, 60, 140)
     return x, y, z
 
